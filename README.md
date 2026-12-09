@@ -16,15 +16,26 @@ Every answer includes its `source` and an `as_of` date. Free during the beta; no
 
 ## Quick start
 
-1. Get a free key at <https://mcp.ordinexdata.com/signup> (email sign-in link, no password).
-2. Add the server to your client, replacing `YOUR_KEY`:
+**Claude** (claude.ai, Claude Desktop, Claude mobile)
+
+1. Settings → Connectors → **Add custom connector**.
+2. Name `Ordinex`, URL `https://mcp.ordinexdata.com/mcp`, sign-in OAuth (the default).
+3. **Connect**, enter your email, type the code you receive and allow access.
+
+No key needed: the connector signs in with OAuth. On Team and Enterprise plans an owner adds
+the connector first; members then connect with their own email.
 
 **Claude Code**
 
 ```bash
+claude mcp add --transport http ordinex https://mcp.ordinexdata.com/mcp
+# then /mcp → Authenticate (browser sign-in), or use a key instead:
 claude mcp add --transport http ordinex https://mcp.ordinexdata.com/mcp \
   --header "Authorization: Bearer YOUR_KEY"
 ```
+
+For the clients below, get a free key at <https://mcp.ordinexdata.com/signup> (email sign-in
+link, no password) and replace `YOUR_KEY`.
 
 **Cursor** (`~/.cursor/mcp.json`)
 
@@ -61,29 +72,8 @@ claude mcp add --transport http ordinex https://mcp.ordinexdata.com/mcp \
 }
 ```
 
-**Claude Desktop** (`claude_desktop_config.json`, through the `mcp-remote` bridge; needs Node.js)
-
-```json
-{
-  "mcpServers": {
-    "ordinex": {
-      "command": "npx",
-      "args": [
-        "-y",
-        "mcp-remote",
-        "https://mcp.ordinexdata.com/mcp",
-        "--header",
-        "Authorization:${AUTH_HEADER}",
-        "--no-oauth"
-      ],
-      "env": { "AUTH_HEADER": "Bearer YOUR_KEY" }
-    }
-  }
-}
-```
-
-**Any other client**: Streamable HTTP to `https://mcp.ordinexdata.com/mcp` with the header
-`Authorization: Bearer YOUR_KEY`.
+**Any other client**: Streamable HTTP to `https://mcp.ordinexdata.com/mcp`, with OAuth sign-in
+(discovered from the 401 response, RFC 9728) or the header `Authorization: Bearer YOUR_KEY`.
 
 ### Example questions
 
