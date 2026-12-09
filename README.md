@@ -1,0 +1,143 @@
+# Ordinex Energy & Company Data — MCP server (free beta)
+
+A remote [MCP](https://modelcontextprotocol.io) server that gives AI agents (Claude, Cursor,
+VS Code, ChatGPT and other MCP clients) clean, sourced data on:
+
+- **European electricity imbalance prices** (NL, BE, FR, 15-minute, ENTSO-E)
+- **US natural gas and oil**: Henry Hub, WTI and Brent spot prices, US gas storage (EIA)
+- **US company financials** from SEC filings: fundamentals, comparisons, screens, insider trades
+
+Every answer includes its `source` and an `as_of` date. Free during the beta; no ads, nothing to buy.
+
+- Endpoint: `https://mcp.ordinexdata.com/mcp` (Streamable HTTP)
+- Free API key: <https://mcp.ordinexdata.com/signup>
+- Data freshness: <https://mcp.ordinexdata.com/status>
+- MCP Registry name: `com.ordinexdata/mcp`
+
+## Quick start
+
+1. Get a free key at <https://mcp.ordinexdata.com/signup> (email sign-in link, no password).
+2. Add the server to your client, replacing `YOUR_KEY`:
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http ordinex https://mcp.ordinexdata.com/mcp \
+  --header "Authorization: Bearer YOUR_KEY"
+```
+
+**Cursor** (`~/.cursor/mcp.json`)
+
+```json
+{
+  "mcpServers": {
+    "ordinex": {
+      "url": "https://mcp.ordinexdata.com/mcp",
+      "headers": { "Authorization": "Bearer YOUR_KEY" }
+    }
+  }
+}
+```
+
+**VS Code** (`.vscode/mcp.json`; VS Code asks for the key once and stores it securely)
+
+```json
+{
+  "inputs": [
+    {
+      "type": "promptString",
+      "id": "ordinex-key",
+      "description": "Ordinex MCP API key",
+      "password": true
+    }
+  ],
+  "servers": {
+    "ordinex": {
+      "type": "http",
+      "url": "https://mcp.ordinexdata.com/mcp",
+      "headers": { "Authorization": "Bearer ${input:ordinex-key}" }
+    }
+  }
+}
+```
+
+**Claude Desktop** (`claude_desktop_config.json`, through the `mcp-remote` bridge; needs Node.js)
+
+```json
+{
+  "mcpServers": {
+    "ordinex": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "mcp-remote",
+        "https://mcp.ordinexdata.com/mcp",
+        "--header",
+        "Authorization:${AUTH_HEADER}",
+        "--no-oauth"
+      ],
+      "env": { "AUTH_HEADER": "Bearer YOUR_KEY" }
+    }
+  }
+}
+```
+
+**Any other client**: Streamable HTTP to `https://mcp.ordinexdata.com/mcp` with the header
+`Authorization: Bearer YOUR_KEY`.
+
+### Example questions
+
+- "How many negative imbalance-price quarter-hours did the Netherlands have last week?"
+- "Are US gas inventories high or low for this time of year?"
+- "How did Henry Hub and Brent move this quarter?"
+- "Revenue and free cash flow of NVDA over the last 8 quarters."
+- "Compare the operating margin of AAPL, MSFT and GOOGL."
+- "Companies with a Piotroski score of 7+ and ROIC above 15%."
+- "Which companies had several insiders buying in the last 30 days?"
+
+## Tools
+
+| Tool                     | What it answers                                                                                                | Source                                    |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `get_imbalance_prices`   | Settled 15-minute imbalance prices (EUR/MWh) for NL, BE or FR: min/max/avg, negative quarter-hours, per day.   | ENTSO-E Transparency Platform (CC BY 4.0) |
+| `get_commodity_prices`   | Daily Henry Hub gas, WTI and Brent spot prices, with change, min/max and monthly averages for long ranges.     | U.S. EIA (public domain)                  |
+| `get_gas_storage`        | US working gas in storage (Bcf): latest week, weekly change, year ago, 5-year range and seasonal percentile.   | U.S. EIA (public domain)                  |
+| `get_company_financials` | Revenue, profit, cash flow, balance sheet and margins of one US company per quarter or year.                   | SEC EDGAR XBRL (public domain)            |
+| `compare_companies`      | One metric across 2-10 companies, with change and ranking.                                                     | SEC EDGAR XBRL                            |
+| `screen_companies`       | Screen ~1,000 large US companies on SEC-based fundamentals and quality scores (Piotroski, ROIC, margins, ...). | Computed from SEC EDGAR filings           |
+| `get_insider_activity`   | Insider purchases and sales for one company, or companies with the most insiders buying.                       | SEC EDGAR Form 4                          |
+
+Not offered, because the data is not licensed for reuse: day-ahead or retail electricity
+prices, stock prices, valuation ratios (P/E etc.), market cap.
+
+Conventions: amounts in USD (not thousands), margins and returns in %, energy times in UTC
+plus Europe/Amsterdam.
+
+## Limits, privacy and terms
+
+- Beta limits per key: **500 tool calls per day** (reset 00:00 UTC) and **30 per minute**.
+  Listing tools does not count. At the limit the tool returns a readable `limit_hit` message.
+- We log per call: key, tool, time, success, response time and a normalised summary of the
+  arguments (e.g. a ticker or date range). We never see your prompts or conversations.
+  Details: <https://mcp.ordinexdata.com/privacy>
+- Data is provided as is and is not financial advice: <https://mcp.ordinexdata.com/disclaimer>
+- Feedback and questions: contact@ordinexdata.com
+
+## Data sources and licences
+
+| Data                               | Source                                 | Licence                                  |
+| ---------------------------------- | -------------------------------------- | ---------------------------------------- |
+| Imbalance prices NL/BE/FR          | ENTSO-E Transparency Platform          | CC BY 4.0 (attributed in every response) |
+| Gas/oil prices, gas storage        | U.S. Energy Information Administration | Public domain                            |
+| Company financials, insider trades | SEC EDGAR (XBRL, Form 4)               | Public domain                            |
+
+Scores in `screen_companies` (Piotroski, ROIC, margins, ...) are computed from SEC filings only.
+No data from paid vendors is passed on.
+
+## About this repository
+
+This repository holds the public documentation and the MCP Registry metadata
+([`server.json`](server.json)) for the hosted server. The server itself runs at
+`https://mcp.ordinexdata.com/mcp`; its source code is not public.
+
+Questions, bugs or data requests: open an issue here or email contact@ordinexdata.com.

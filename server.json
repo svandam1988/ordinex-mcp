@@ -1,0 +1,30 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.ordinexdata/mcp",
+  "title": "Ordinex Energy & Company Data",
+  "description": "EU imbalance prices, US gas/oil and storage (EIA), SEC-filing company financials. Free beta.",
+  "version": "0.1.0",
+  "websiteUrl": "https://mcp.ordinexdata.com",
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.ordinexdata.com/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Your free beta API key, sent as a bearer token.",
+          "value": "Bearer {api_key}",
+          "isRequired": true,
+          "variables": {
+            "api_key": {
+              "description": "Free API key from https://mcp.ordinexdata.com/signup (starts with dmcp_).",
+              "placeholder": "dmcp_...",
+              "isRequired": true,
+              "isSecret": true
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
