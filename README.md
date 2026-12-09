@@ -94,7 +94,7 @@ link, no password) and replace `YOUR_KEY`.
 | `get_gas_storage`        | US working gas in storage (Bcf): latest week, weekly change, year ago, 5-year range and seasonal percentile.   | U.S. EIA (public domain)                  |
 | `get_company_financials` | Revenue, profit, cash flow, balance sheet and margins of one US company per quarter or year.                   | SEC EDGAR XBRL (public domain)            |
 | `compare_companies`      | One metric across 2-10 companies, with change and ranking.                                                     | SEC EDGAR XBRL                            |
-| `screen_companies`       | Screen ~1,000 large US companies on SEC-based fundamentals and quality scores (Piotroski, ROIC, margins, ...). | Computed from SEC EDGAR filings           |
+| `screen_companies`       | Screen ~2,300 US companies on SEC-based fundamentals and quality scores (Piotroski, ROIC, margins, ...). | Computed from SEC EDGAR filings           |
 | `get_insider_activity`   | Insider purchases and sales for one company, or companies with the most insiders buying.                       | SEC EDGAR Form 4                          |
 
 Not offered, because the data is not licensed for reuse: day-ahead or retail electricity
