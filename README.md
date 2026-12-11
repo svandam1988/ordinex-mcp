@@ -87,21 +87,23 @@ link, no password) and replace `YOUR_KEY`.
 
 ## Tools
 
-| Tool                     | What it answers                                                                                                | Source                                    |
-| ------------------------ | -------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `get_imbalance_prices`   | Settled 15-minute imbalance prices (EUR/MWh) for NL, BE or FR: min/max/avg, negative quarter-hours, per day.   | ENTSO-E Transparency Platform (CC BY 4.0) |
-| `get_commodity_prices`   | Daily Henry Hub gas, WTI and Brent spot prices, with change, min/max and monthly averages for long ranges.     | U.S. EIA (public domain)                  |
-| `get_gas_storage`        | US working gas in storage (Bcf): latest week, weekly change, year ago, 5-year range and seasonal percentile.   | U.S. EIA (public domain)                  |
-| `get_company_financials` | Revenue, profit, cash flow, balance sheet and margins of one US company per quarter or year.                   | SEC EDGAR XBRL (public domain)            |
-| `compare_companies`      | One metric across 2-10 companies, with change and ranking.                                                     | SEC EDGAR XBRL                            |
-| `screen_companies`       | Screen ~2,300 US companies on SEC-based fundamentals and quality scores (Piotroski, ROIC, margins, ...). | Computed from SEC EDGAR filings           |
-| `get_insider_activity`   | Insider purchases and sales for one company, or companies with the most insiders buying.                       | SEC EDGAR Form 4                          |
+| Tool                     | What it answers                                                                                              | Source                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
+| `get_imbalance_prices`   | Settled 15-minute imbalance prices (EUR/MWh) for NL, BE or FR: min/max/avg, negative quarter-hours, per day. | ENTSO-E Transparency Platform (CC BY 4.0) |
+| `get_ercot_prices`       | Texas power prices (USD/MWh) per hub or load zone: day-ahead or real-time, daily stats, cheapest block.      | ERCOT public data (compiled by us)        |
+| `get_commodity_prices`   | Daily Henry Hub gas, WTI and Brent spot prices, with change, min/max and monthly averages for long ranges.   | U.S. EIA (public domain)                  |
+| `get_gas_storage`        | US working gas in storage (Bcf): latest week, weekly change, year ago, 5-year range and seasonal percentile. | U.S. EIA (public domain)                  |
+| `get_company_financials` | Revenue, profit, cash flow, balance sheet and margins of one US company per quarter or year.                 | SEC EDGAR XBRL (public domain)            |
+| `compare_companies`      | One metric across 2-10 companies, with change and ranking.                                                   | SEC EDGAR XBRL                            |
+| `screen_companies`       | Screen ~2,300 US companies on SEC-based fundamentals and quality scores (Piotroski, ROIC, margins, ...).     | Computed from SEC EDGAR filings           |
+| `get_company_scores`     | Quality check-up of one company: Piotroski, financial health, business and management quality, cash flow.    | Computed from SEC EDGAR filings           |
+| `get_insider_activity`   | Insider purchases and sales for one company, or companies with the most insiders buying.                     | SEC EDGAR Form 4                          |
 
-Not offered, because the data is not licensed for reuse: day-ahead or retail electricity
-prices, stock prices, valuation ratios (P/E etc.), market cap.
+Not offered, because the data is not licensed for reuse: European day-ahead or retail
+electricity prices, stock prices, valuation ratios (P/E etc.), market cap.
 
-Conventions: amounts in USD (not thousands), margins and returns in %, energy times in UTC
-plus Europe/Amsterdam.
+Conventions: amounts in USD (not thousands), margins and returns in %, European energy times in UTC
+plus Europe/Amsterdam, ERCOT hours as hour ending in Texas time (America/Chicago).
 
 ## Limits, privacy and terms
 
