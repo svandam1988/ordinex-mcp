@@ -105,6 +105,22 @@ electricity prices, stock prices, valuation ratios (P/E etc.), market cap.
 Conventions: amounts in USD (not thousands), margins and returns in %, European energy times in UTC
 plus Europe/Amsterdam, ERCOT hours as hour ending in Texas time (America/Chicago).
 
+Context: answers place values in their history or peer group. Commodity prices against 1 year,
+5 years and the full history; imbalance and ERCOT days against the 90 days or year before;
+company scores against all covered companies and the company's sector. Each comes with
+percentiles and the most recent earlier higher or lower value.
+
+## Prompts
+
+Ready-made requests (in Claude: the **+** menu, then the connector):
+
+| Prompt                 | Arguments                  | What it does                                                              |
+| ---------------------- | -------------------------- | ------------------------------------------------------------------------- |
+| `company_health_check` | `ticker`                   | Scores, peers, trends, financials and insiders of one company             |
+| `imbalance_day_review` | `area` (NL/BE/FR), `date`  | Extremes, negative quarter-hours and how unusual the day was              |
+| `ercot_day_review`     | `settlement_point`, `date` | Day-ahead (and real-time for Houston) prices, cheapest block, unusualness |
+| `gas_market_snapshot`  | –                          | US gas storage versus 5-year range, gas and oil prices in context         |
+
 ## Limits, privacy and terms
 
 - Beta limits per key: **500 tool calls per day** (reset 00:00 UTC) and **30 per minute**.
