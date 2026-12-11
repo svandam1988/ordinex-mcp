@@ -93,6 +93,7 @@ link, no password) and replace `YOUR_KEY`.
 | `get_ercot_prices`       | Texas power prices (USD/MWh) per hub or load zone: day-ahead or real-time, daily stats, cheapest block.      | ERCOT public data (compiled by us)        |
 | `get_commodity_prices`   | Daily Henry Hub gas, WTI and Brent spot prices, with change, min/max and monthly averages for long ranges.   | U.S. EIA (public domain)                  |
 | `get_gas_storage`        | US working gas in storage (Bcf): latest week, weekly change, year ago, 5-year range and seasonal percentile. | U.S. EIA (public domain)                  |
+| `get_eu_gas_storage`     | European gas storage per country or EU total: fill %, TWh, flows, year ago, 5-year range and percentile.     | Gas Infrastructure Europe (GIE) AGSI+     |
 | `get_company_financials` | Revenue, profit, cash flow, balance sheet and margins of one US company per quarter or year.                 | SEC EDGAR XBRL (public domain)            |
 | `compare_companies`      | One metric across 2-10 companies, with change and ranking.                                                   | SEC EDGAR XBRL                            |
 | `screen_companies`       | Screen ~2,300 US companies on SEC-based fundamentals and quality scores (Piotroski, ROIC, margins, ...).     | Computed from SEC EDGAR filings           |
@@ -107,6 +108,7 @@ plus Europe/Amsterdam, ERCOT hours as hour ending in Texas time (America/Chicago
 
 Context: answers place values in their history or peer group. Commodity prices against 1 year,
 5 years and the full history; imbalance and ERCOT days against the 90 days or year before;
+European gas storage against the same date in the previous 5 years;
 company scores against all covered companies and the company's sector. Each comes with
 percentiles and the most recent earlier higher or lower value.
 
@@ -120,6 +122,7 @@ Ready-made requests (in Claude: the **+** menu, then the connector):
 | `imbalance_day_review` | `area` (NL/BE/FR), `date`  | Extremes, negative quarter-hours and how unusual the day was              |
 | `ercot_day_review`     | `settlement_point`, `date` | Day-ahead (and real-time for Houston) prices, cheapest block, unusualness |
 | `gas_market_snapshot`  | –                          | US gas storage versus 5-year range, gas and oil prices in context         |
+| `eu_gas_storage_check` | `area` (EU or country)     | European gas storage: fill level, drawdown pace, versus last 5 years      |
 
 ## Limits, privacy and terms
 

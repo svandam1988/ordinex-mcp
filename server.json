@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.ordinexdata/mcp",
   "title": "Ordinex Energy & Company Data",
-  "description": "EU imbalance and Texas ERCOT power prices, US gas/oil (EIA), SEC company financials. Free beta.",
-  "version": "0.4.0",
+  "description": "EU imbalance and ERCOT power prices, EU/US gas storage, gas/oil (EIA), SEC financials. Free beta.",
+  "version": "0.5.0",
   "websiteUrl": "https://mcp.ordinexdata.com",
   "remotes": [
     {
