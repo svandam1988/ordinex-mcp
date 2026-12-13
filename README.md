@@ -3,9 +3,9 @@
 A remote [MCP](https://modelcontextprotocol.io) server that gives AI agents (Claude, Cursor,
 VS Code, ChatGPT and other MCP clients) clean, sourced data on:
 
-- **European electricity imbalance prices** (NL, BE, FR, 15-minute, ENTSO-E)
+- **European electricity imbalance prices** (25 areas incl. NL, BE, FR, ES, PL, the Nordics and the Baltics; 15-minute, ENTSO-E)
 - **US natural gas and oil**: Henry Hub, WTI and Brent spot prices, US gas storage (EIA)
-- **US company financials** from SEC filings: fundamentals, comparisons, screens, insider trades
+- **US company financials** from SEC filings: fundamentals with links to the source filings, comparisons, screens, insider trades, company events (8-K)
 
 Every answer includes its `source` and an `as_of` date. Free during the beta; no ads, nothing to buy.
 
@@ -87,24 +87,25 @@ link, no password) and replace `YOUR_KEY`.
 
 ## Tools
 
-| Tool                     | What it answers                                                                                              | Source                                    |
-| ------------------------ | ------------------------------------------------------------------------------------------------------------ | ----------------------------------------- |
-| `get_imbalance_prices`   | Settled 15-minute imbalance prices (EUR/MWh) for NL, BE or FR: min/max/avg, negative quarter-hours, per day. | ENTSO-E Transparency Platform (CC BY 4.0) |
-| `get_ercot_prices`       | Texas power prices (USD/MWh) per hub or load zone: day-ahead or real-time, daily stats, cheapest block.      | ERCOT public data (compiled by us)        |
-| `get_commodity_prices`   | Daily Henry Hub gas, WTI and Brent spot prices, with change, min/max and monthly averages for long ranges.   | U.S. EIA (public domain)                  |
-| `get_gas_storage`        | US working gas in storage (Bcf): latest week, weekly change, year ago, 5-year range and seasonal percentile. | U.S. EIA (public domain)                  |
-| `get_eu_gas_storage`     | European gas storage per country or EU total: fill %, TWh, flows, year ago, 5-year range and percentile.     | Gas Infrastructure Europe (GIE) AGSI+     |
-| `get_company_financials` | Revenue, profit, cash flow, balance sheet and margins of one US company per quarter or year.                 | SEC EDGAR XBRL (public domain)            |
-| `compare_companies`      | One metric across 2-10 companies, with change and ranking.                                                   | SEC EDGAR XBRL                            |
-| `screen_companies`       | Screen ~2,300 US companies on SEC-based fundamentals and quality scores (Piotroski, ROIC, margins, ...).     | Computed from SEC EDGAR filings           |
-| `get_company_scores`     | Quality check-up of one company: Piotroski, financial health, business and management quality, cash flow.    | Computed from SEC EDGAR filings           |
-| `get_insider_activity`   | Insider purchases and sales for one company, or companies with the most insiders buying.                     | SEC EDGAR Form 4                          |
+| Tool                     | What it answers                                                                                               | Source                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| `get_imbalance_prices`   | Settled 15-minute imbalance prices for 25 European areas: min/max/avg, negative quarter-hours, per local day. | ENTSO-E Transparency Platform (CC BY 4.0) |
+| `get_ercot_prices`       | Texas power prices (USD/MWh) per hub or load zone: day-ahead or real-time, daily stats, cheapest block.       | ERCOT public data (compiled by us)        |
+| `get_commodity_prices`   | Daily Henry Hub gas, WTI and Brent spot prices, with change, min/max and monthly averages for long ranges.    | U.S. EIA (public domain)                  |
+| `get_gas_storage`        | US working gas in storage (Bcf): latest week, weekly change, year ago, 5-year range and seasonal percentile.  | U.S. EIA (public domain)                  |
+| `get_eu_gas_storage`     | European gas storage per country or EU total: fill %, TWh, flows, year ago, 5-year range and percentile.      | Gas Infrastructure Europe (GIE) AGSI+     |
+| `get_company_financials` | Revenue, profit, cash flow, balance sheet and margins of one US company per quarter or year.                  | SEC EDGAR XBRL (public domain)            |
+| `compare_companies`      | One metric across 2-10 companies, with change and ranking.                                                    | SEC EDGAR XBRL                            |
+| `screen_companies`       | Screen ~3,700 US companies on SEC-based fundamentals and quality scores (Piotroski, ROIC, margins, ...).      | Computed from SEC EDGAR filings           |
+| `get_company_scores`     | Quality check-up of one company: Piotroski, financial health, business and management quality, cash flow.     | Computed from SEC EDGAR filings           |
+| `get_insider_activity`   | Insider purchases and sales for one company, or companies with the most insiders buying.                      | SEC EDGAR Form 4                          |
+| `get_company_events`     | Company events from 8-K items (leadership changes, deals, restatements, auditor changes, ...) and 10-K/10-Q.  | SEC EDGAR filings index                   |
 
 Not offered, because the data is not licensed for reuse: European day-ahead or retail
 electricity prices, stock prices, valuation ratios (P/E etc.), market cap.
 
 Conventions: amounts in USD (not thousands), margins and returns in %, European energy times in UTC
-plus Europe/Amsterdam, ERCOT hours as hour ending in Texas time (America/Chicago).
+plus the area's local time, ERCOT hours as hour ending in Texas time (America/Chicago).
 
 Context: answers place values in their history or peer group. Commodity prices against 1 year,
 5 years and the full history; imbalance and ERCOT days against the 90 days or year before;
@@ -119,7 +120,7 @@ Ready-made requests (in Claude: the **+** menu, then the connector):
 | Prompt                 | Arguments                  | What it does                                                              |
 | ---------------------- | -------------------------- | ------------------------------------------------------------------------- |
 | `company_health_check` | `ticker`                   | Scores, peers, trends, financials and insiders of one company             |
-| `imbalance_day_review` | `area` (NL/BE/FR), `date`  | Extremes, negative quarter-hours and how unusual the day was              |
+| `imbalance_day_review` | `area` (25 areas), `date`  | Extremes, negative quarter-hours and how unusual the day was              |
 | `ercot_day_review`     | `settlement_point`, `date` | Day-ahead (and real-time for Houston) prices, cheapest block, unusualness |
 | `gas_market_snapshot`  | –                          | US gas storage versus 5-year range, gas and oil prices in context         |
 | `eu_gas_storage_check` | `area` (EU or country)     | European gas storage: fill level, drawdown pace, versus last 5 years      |
@@ -138,7 +139,7 @@ Ready-made requests (in Claude: the **+** menu, then the connector):
 
 | Data                               | Source                                 | Licence                                  |
 | ---------------------------------- | -------------------------------------- | ---------------------------------------- |
-| Imbalance prices NL/BE/FR          | ENTSO-E Transparency Platform          | CC BY 4.0 (attributed in every response) |
+| Imbalance prices (25 areas)        | ENTSO-E Transparency Platform          | CC BY 4.0 (attributed in every response) |
 | Gas/oil prices, gas storage        | U.S. Energy Information Administration | Public domain                            |
 | Company financials, insider trades | SEC EDGAR (XBRL, Form 4)               | Public domain                            |
 
