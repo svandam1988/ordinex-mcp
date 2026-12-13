@@ -96,7 +96,7 @@ link, no password) and replace `YOUR_KEY`.
 | `get_eu_gas_storage`     | European gas storage per country or EU total: fill %, TWh, flows, year ago, 5-year range and percentile.      | Gas Infrastructure Europe (GIE) AGSI+     |
 | `get_company_financials` | Revenue, profit, cash flow, balance sheet and margins of one US company per quarter or year.                  | SEC EDGAR XBRL (public domain)            |
 | `compare_companies`      | One metric across 2-10 companies, with change and ranking.                                                    | SEC EDGAR XBRL                            |
-| `screen_companies`       | Screen ~3,700 US companies on SEC-based fundamentals and quality scores (Piotroski, ROIC, margins, ...).      | Computed from SEC EDGAR filings           |
+| `screen_companies`       | Screen ~4,300 US companies on SEC-based fundamentals and quality scores (Piotroski, ROIC, margins, ...).      | Computed from SEC EDGAR filings           |
 | `get_company_scores`     | Quality check-up of one company: Piotroski, financial health, business and management quality, cash flow.     | Computed from SEC EDGAR filings           |
 | `get_insider_activity`   | Insider purchases and sales for one company, or companies with the most insiders buying.                      | SEC EDGAR Form 4                          |
 | `get_company_events`     | Company events from 8-K items (leadership changes, deals, restatements, auditor changes, ...) and 10-K/10-Q.  | SEC EDGAR filings index                   |
