@@ -50,6 +50,20 @@ link, no password) and replace `YOUR_KEY`.
 }
 ```
 
+**Cline** (MCP Servers → Configure → `cline_mcp_settings.json`)
+
+```json
+{
+  "mcpServers": {
+    "ordinex": {
+      "type": "streamableHttp",
+      "url": "https://mcp.ordinexdata.com/mcp",
+      "headers": { "Authorization": "Bearer YOUR_KEY" }
+    }
+  }
+}
+```
+
 **VS Code** (`.vscode/mcp.json`; VS Code asks for the key once and stores it securely)
 
 ```json
