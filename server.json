@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.ordinexdata/mcp",
   "title": "Ordinex Energy & Company Data",
-  "description": "EU imbalance & ERCOT prices, EU/US gas storage, LNG, US grid mix, SEC financials & filings. Free beta.",
+  "description": "EU imbalance & ERCOT prices, gas storage & LNG, US grid mix, SEC financials & filings. Free beta.",
   "version": "0.9.0",
   "websiteUrl": "https://mcp.ordinexdata.com",
   "remotes": [
