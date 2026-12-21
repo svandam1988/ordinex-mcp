@@ -4,8 +4,10 @@ A remote [MCP](https://modelcontextprotocol.io) server that gives AI agents (Cla
 VS Code, ChatGPT and other MCP clients) clean, sourced data on:
 
 - **European electricity imbalance prices** (28 areas incl. NL, BE, FR, ES, IT, PL, the Nordics and the Baltics; 15-minute, ENTSO-E)
-- **US natural gas and oil**: Henry Hub, WTI and Brent spot prices, US gas storage (EIA)
-- **US company financials** from SEC filings: fundamentals with links to the source filings, comparisons, screens, insider trades, company events (8-K)
+- **Texas power prices** (ERCOT hubs and load zones) and **US grid demand and generation mix** (7 grid operators, EIA-930)
+- **Gas**: European gas storage (GIE AGSI+) and LNG terminals (GIE ALSI); Henry Hub, WTI and Brent spot prices and US gas storage (EIA)
+- **Validated energy factors** with their out-of-sample test results
+- **US company financials** from SEC filings: fundamentals with links to the source filings, comparisons, screens, insider trades, company events (8-K), commodity exposure, and the text of risk factors, MD&A and earnings releases with changes against the previous filing
 
 Every answer includes its `source` and an `as_of` date. Free during the beta; no ads, nothing to buy.
 
@@ -101,21 +103,24 @@ link, no password) and replace `YOUR_KEY`.
 
 ## Tools
 
-| Tool                     | What it answers                                                                                                                                             | Source                                    |
-| ------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| `get_imbalance_prices`   | Settled 15-minute imbalance prices for 28 European areas: min/max/avg, negative quarter-hours, per local day and per hour of day.                           | ENTSO-E Transparency Platform (CC BY 4.0) |
-| `get_ercot_prices`       | Texas power prices (USD/MWh) per hub or load zone: day-ahead or real-time, daily stats, cheapest block.                                                     | ERCOT public data (compiled by us)        |
-| `get_commodity_prices`   | Daily Henry Hub gas, WTI and Brent spot prices, with change, min/max and monthly averages for long ranges.                                                  | U.S. EIA (public domain)                  |
-| `get_gas_storage`        | US working gas in storage (Bcf): latest week, weekly change, year ago, 5-year range and seasonal percentile.                                                | U.S. EIA (public domain)                  |
-| `get_eu_gas_storage`     | European gas storage per country or EU total: fill %, TWh, flows, year ago, 5-year range, season-end scenario.                                              | Gas Infrastructure Europe (GIE) AGSI+     |
-| `get_energy_factors`     | Validated energy factors (crude spread, US storage percentile, ERCOT spark spreads, DE-LU capacity/flows, 50Hertz balancing price) with their test results. | EIA, ERCOT, ENTSO-E (CC BY 4.0)           |
-| `get_company_financials` | Revenue, profit, cash flow, balance sheet, margins, YoY growth and TTM of one US company.                                                                   | SEC EDGAR XBRL (public domain)            |
-| `compare_companies`      | One metric across 2-10 companies, with YoY change and rankings.                                                                                             | SEC EDGAR XBRL                            |
-| `screen_companies`       | Screen ~4,300 US companies on SEC-based fundamentals and quality scores (Piotroski, ROIC, margins, ...).                                                    | Computed from SEC EDGAR filings           |
-| `get_company_scores`     | Quality check-up of one company: Piotroski, financial health, business and management quality, cash flow.                                                   | Computed from SEC EDGAR filings           |
-| `get_insider_activity`   | Insider purchases and sales for one company, or companies with the most insiders buying.                                                                    | SEC EDGAR Form 4                          |
-| `get_company_events`     | Company events from 8-K items (leadership changes, deals, restatements, auditor changes, ...) and 10-K/10-Q.                                                | SEC EDGAR filings index                   |
-| `get_commodity_exposure` | How closely one company's quarterly revenue, profit, cash flow or margins moved with Henry Hub, WTI or Brent prices.                                        | SEC EDGAR + U.S. EIA (public domain)      |
+| Tool                     | What it answers                                                                                                                                                                                      | Source                                           |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------ |
+| `get_imbalance_prices`   | Settled 15-minute imbalance prices for 28 European areas: min/max/avg, negative quarter-hours, per local day and per hour of day.                                                                    | ENTSO-E Transparency Platform (CC BY 4.0)        |
+| `get_ercot_prices`       | Texas power prices (USD/MWh) per hub or load zone: day-ahead or real-time, daily stats, cheapest block.                                                                                              | ERCOT public data (compiled by us)               |
+| `get_us_grid`            | US grid operators (ERCOT, CAISO, PJM, MISO, NYISO, ISO-NE, SPP): daily demand and peak, generation by fuel, renewable and carbon-free share, net imports, vs the past year; hourly for up to 2 days. | U.S. Energy Information Administration (EIA-930) |
+| `get_commodity_prices`   | Daily Henry Hub gas, WTI and Brent spot prices, with change, min/max and monthly averages for long ranges.                                                                                           | U.S. EIA (public domain)                         |
+| `get_gas_storage`        | US working gas in storage (Bcf): latest week, weekly change, year ago, 5-year range and seasonal percentile.                                                                                         | U.S. EIA (public domain)                         |
+| `get_eu_gas_storage`     | European gas storage per country or EU total: fill %, TWh, flows, year ago, 5-year range, season-end scenario.                                                                                       | Gas Infrastructure Europe (GIE) AGSI+            |
+| `get_eu_lng_terminals`   | European LNG terminals per country or EU total: send-out (GWh/d), LNG in tanks, share of declared capacity, year ago, 5-year range.                                                                  | Gas Infrastructure Europe (GIE) ALSI             |
+| `get_energy_factors`     | Validated energy factors (crude spread, US storage percentile, ERCOT spark spreads, DE-LU capacity/flows, 50Hertz balancing price) with their test results.                                          | EIA, ERCOT, ENTSO-E (CC BY 4.0)                  |
+| `get_company_financials` | Revenue, profit, cash flow, balance sheet, margins, YoY growth and TTM of one US company.                                                                                                            | SEC EDGAR XBRL (public domain)                   |
+| `compare_companies`      | One metric across 2-10 companies, with YoY change and rankings.                                                                                                                                      | SEC EDGAR XBRL                                   |
+| `screen_companies`       | Screen ~4,300 US companies on SEC-based fundamentals and quality scores (Piotroski, ROIC, margins, ...).                                                                                             | Computed from SEC EDGAR filings                  |
+| `get_company_scores`     | Quality check-up of one company: Piotroski, financial health, business and management quality, cash flow.                                                                                            | Computed from SEC EDGAR filings                  |
+| `get_insider_activity`   | Insider purchases and sales for one company, or companies with the most insiders buying.                                                                                                             | SEC EDGAR Form 4                                 |
+| `get_company_events`     | Company events from 8-K items (leadership changes, deals, restatements, auditor changes, ...) and 10-K/10-Q.                                                                                         | SEC EDGAR filings index                          |
+| `get_filing_section`     | Text of a 10-K/10-Q section (risk factors, MD&A, business, market risk, legal proceedings) or the latest earnings release, paged; optionally what changed vs the previous filing.                    | SEC EDGAR filings                                |
+| `get_commodity_exposure` | How closely one company's quarterly revenue, profit, cash flow or margins moved with Henry Hub, WTI or Brent prices.                                                                                 | SEC EDGAR + U.S. EIA (public domain)             |
 
 Not offered, because the data is not licensed for reuse: European day-ahead or retail
 electricity prices, stock prices, valuation ratios (P/E etc.), market cap.
