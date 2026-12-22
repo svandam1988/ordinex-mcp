@@ -12,20 +12,33 @@ VS Code, ChatGPT and other MCP clients) clean, sourced data on:
 Every answer includes its `source` and an `as_of` date. Free during the beta; no ads, nothing to buy.
 
 - Endpoint: `https://mcp.ordinexdata.com/mcp` (Streamable HTTP)
-- Free API key: <https://mcp.ordinexdata.com/signup>
+- Claude users need no key: connect from Claude's connector directory (see below)
+- Free key for Cursor, VS Code and other clients: <https://mcp.ordinexdata.com/signup>
 - Data freshness: <https://mcp.ordinexdata.com/status>
+- Live example: [European gas storage tracker](https://mcp.ordinexdata.com/tracker/eu-gas-storage)
 - MCP Registry name: `com.ordinexdata/mcp`
+
+This is an MCP server: your AI assistant calls it for you, you ask in plain language. It is not
+a REST API for your own code.
 
 ## Quick start
 
+Which setup is yours?
+
+- **You use Claude** (claude.ai, the desktop app or your phone): connect from the directory, no key.
+- **You use Claude Code**: add the server and sign in through your browser, no key needed.
+- **You use Cursor, VS Code, Cline or another MCP client**: get a free key and paste it into the config.
+
 **Claude** (claude.ai, Claude Desktop, Claude mobile)
 
-1. Settings → Connectors → **Add custom connector**.
-2. Name `Ordinex`, URL `https://mcp.ordinexdata.com/mcp`, sign-in OAuth (the default).
-3. **Connect**, enter your email, type the code you receive and allow access.
+1. Settings → Connectors, browse the connectors and search for **Ordinex**
+   (listed as _Ordinex Energy & Company Data_).
+2. Click **Connect**, enter your email, type the code you receive and allow access.
 
-No key needed: the connector signs in with OAuth. On Team and Enterprise plans an owner adds
-the connector first; members then connect with their own email.
+No account to set up first and no key to copy. Not finding it? Choose **Add custom connector**
+with name `Ordinex` and URL `https://mcp.ordinexdata.com/mcp`, then connect the same way.
+On Team and Enterprise plans an owner adds the connector first; members then connect with
+their own email.
 
 **Claude Code**
 
@@ -158,11 +171,13 @@ Ready-made requests (in Claude: the **+** menu, then the connector):
 
 ## Data sources and licences
 
-| Data                               | Source                                 | Licence                                  |
-| ---------------------------------- | -------------------------------------- | ---------------------------------------- |
-| Imbalance prices (28 areas)        | ENTSO-E Transparency Platform          | CC BY 4.0 (attributed in every response) |
-| Gas/oil prices, gas storage        | U.S. Energy Information Administration | Public domain                            |
-| Company financials, insider trades | SEC EDGAR (XBRL, Form 4)               | Public domain                            |
+| Data                               | Source                                         | Licence                                    |
+| ---------------------------------- | ---------------------------------------------- | ------------------------------------------ |
+| Imbalance prices (28 areas)        | ENTSO-E Transparency Platform                  | CC BY 4.0 (attributed in every response)   |
+| European gas storage, LNG          | Gas Infrastructure Europe (GIE) AGSI+ and ALSI | Reuse with attribution (in every response) |
+| Gas/oil prices, US gas storage     | U.S. Energy Information Administration         | Public domain                              |
+| US grid demand and generation mix  | U.S. EIA (EIA-930)                             | Public domain                              |
+| Company financials, insider trades | SEC EDGAR (XBRL, Form 4)                       | Public domain                              |
 
 Scores in `screen_companies` (Piotroski, ROIC, margins, ...) are computed from SEC filings only.
 No data from paid vendors is passed on.
