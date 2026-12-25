@@ -125,7 +125,7 @@ link, no password) and replace `YOUR_KEY`.
 | `get_gas_storage`           | US working gas in storage (Bcf): latest week, weekly change, year ago, 5-year range and seasonal percentile.                                                                                         | U.S. EIA (public domain)                            |
 | `get_eu_gas_storage`        | European gas storage per country or EU total: fill %, TWh, flows, year ago, 5-year range, season-end scenario.                                                                                       | Gas Infrastructure Europe (GIE) AGSI+               |
 | `get_eu_lng_terminals`      | European LNG terminals per country or EU total: send-out (GWh/d), LNG in tanks, share of declared capacity, year ago, 5-year range.                                                                  | Gas Infrastructure Europe (GIE) ALSI                |
-| `get_energy_factors`        | Validated energy factors (crude spread, US storage percentile, ERCOT spark spreads, DE-LU capacity/flows, 50Hertz balancing price) with their test results.                                          | EIA, ERCOT, ENTSO-E (CC BY 4.0)                     |
+| `get_energy_factors`        | Energy factors with their test results and tier (crude spread, ERCOT spark spreads, DE-LU capacity/flows, 50Hertz balancing price; US storage percentile as context only).                           | EIA, ERCOT, ENTSO-E (CC BY 4.0)                     |
 | `get_energy_anomalies`      | What is unusual right now across all energy data (imbalance prices, EU gas storage, LNG, gas/oil prices, US storage, Texas power), ranked, each with source and chart link.                          | ENTSO-E, GIE AGSI+/ALSI, EIA, ERCOT                 |
 | `get_company_financials`    | Revenue, profit, cash flow, balance sheet, margins, YoY growth and TTM of one US company.                                                                                                            | SEC EDGAR XBRL (public domain)                      |
 | `compare_companies`         | One metric across 2-10 companies, with YoY change and rankings.                                                                                                                                      | SEC EDGAR XBRL                                      |
@@ -139,6 +139,9 @@ link, no password) and replace `YOUR_KEY`.
 | `get_company_events`        | Company events from 8-K items (leadership changes, deals, restatements, auditor changes, ...) and 10-K/10-Q.                                                                                         | SEC EDGAR filings index                             |
 | `get_filing_section`        | Text of a 10-K/10-Q section (risk factors, MD&A, business, market risk, legal proceedings) or the latest earnings release, paged; optionally what changed vs the previous filing.                    | SEC EDGAR filings                                   |
 | `get_commodity_exposure`    | How closely one company's quarterly revenue, profit, cash flow or margins moved with Henry Hub, WTI or Brent prices.                                                                                 | SEC EDGAR + U.S. EIA (public domain)                |
+| `get_yield_curve`           | U.S. Treasury yield curve (nominal or real): yields 1 month to 30 years, changes over 1 week/month/year, 10y-2y, 10y-3m and 30y-5y spreads with inversion history.                                   | U.S. Department of the Treasury (public domain)     |
+| `get_macro_indicators`      | US and euro-area inflation (CPI, PCE, HICP, core), unemployment with the Sahm rule, payrolls, wages, GDP, industrial production and ECB policy rates.                                                | BLS, BEA, Eurostat, ECB                             |
+| `get_macro_exposure`        | How closely one company's quarterly revenue, profit, cash flow or margins moved with the 10-year yield, inflation, unemployment or GDP growth.                                                       | SEC EDGAR + Treasury, BLS, BEA                      |
 
 Every answer carries `source`, `as_of` and a `citation` (ready-to-paste credit plus the licence of
 each source); gas storage, LNG and imbalance answers also link a shareable chart (`chart`).
@@ -180,13 +183,13 @@ Ready-made requests (in Claude: the **+** menu, then the connector):
 
 ## Data sources and licences
 
-| Data                               | Source                                         | Licence                                    |
-| ---------------------------------- | ---------------------------------------------- | ------------------------------------------ |
-| Imbalance prices (28 areas)        | ENTSO-E Transparency Platform                  | CC BY 4.0 (attributed in every response)   |
-| European gas storage, LNG          | Gas Infrastructure Europe (GIE) AGSI+ and ALSI | Reuse with attribution (in every response) |
-| Gas/oil prices, US gas storage     | U.S. Energy Information Administration         | Public domain                              |
-| US grid demand and generation mix  | U.S. EIA (EIA-930)                             | Public domain                              |
-| Company financials, insider trades | SEC EDGAR (XBRL, Form 4)                       | Public domain                              |
+| Data                                          | Source                                         | Licence                                    |
+| --------------------------------------------- | ---------------------------------------------- | ------------------------------------------ |
+| Imbalance prices (28 areas)                   | ENTSO-E Transparency Platform                  | CC BY 4.0 (attributed in every response)   |
+| European gas storage, LNG                     | Gas Infrastructure Europe (GIE) AGSI+ and ALSI | Reuse with attribution (in every response) |
+| Gas/oil prices, US gas storage                | U.S. Energy Information Administration         | Public domain                              |
+| US grid demand and generation mix             | U.S. EIA (EIA-930)                             | Public domain                              |
+| Company financials, insider trades, ownership | SEC EDGAR (XBRL, Form 4, 13D/13G, 144, 13F)    | Public domain                              |
 
 Scores in `screen_companies` (Piotroski, ROIC, margins, ...) are computed from SEC filings only.
 No data from paid vendors is passed on.
