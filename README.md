@@ -5,9 +5,10 @@ VS Code, ChatGPT and other MCP clients) clean, sourced data on:
 
 - **European electricity imbalance prices** (28 areas incl. NL, BE, FR, ES, IT, PL, the Nordics and the Baltics; 15-minute, ENTSO-E)
 - **Texas power prices** (ERCOT hubs and load zones) and **US grid demand and generation mix** (7 grid operators, EIA-930)
-- **Gas**: European gas storage (GIE AGSI+) and LNG terminals (GIE ALSI); Henry Hub, WTI and Brent spot prices and US gas storage (EIA)
-- **Validated energy factors** with their out-of-sample test results
-- **US company financials** from SEC filings: fundamentals with links to the source filings, comparisons, screens, insider trades, company events (8-K), commodity exposure, and the text of risk factors, MD&A and earnings releases with changes against the previous filing
+- **Gas and oil**: European gas storage (GIE AGSI+) and LNG terminals (GIE ALSI); Henry Hub, WTI and Brent spot prices, US gas storage and weekly US oil inventories (EIA); futures positioning (CFTC)
+- **Energy factors** with their validation tier and out-of-sample test results
+- **Macro**: U.S. Treasury yield curve; inflation, jobs, growth and policy rates for the US (BLS, BEA) and Europe (Eurostat, ECB)
+- **US company financials** from SEC filings: fundamentals with links to the source filings, comparisons, screens, insider trades, 5%+ stakes and fund holdings, company events (8-K), commodity exposure, and the text of risk factors, MD&A and earnings releases with changes against the previous filing
 
 Every answer includes its `source` and an `as_of` date. Free during the beta; no ads, nothing to buy.
 
@@ -134,7 +135,7 @@ link, no password) and replace `YOUR_KEY`.
 | `get_insider_activity`      | Insider purchases and sales for one company, or companies with the most insiders buying.                                                                                                             | SEC EDGAR Form 4                                    |
 | `get_insider_clusters`      | Companies where several insiders bought independently in a recent window, with holding increase, Piotroski and financial health, and the previous comparable cluster.                                | SEC EDGAR Form 4 + own scores                       |
 | `get_ownership_filings`     | Who filed a 5%+ stake (Schedule 13D activist / 13G passive, with amendments) or a planned insider sale (Form 144) in one company, or all recent filings.                                             | SEC EDGAR filings                                   |
-| `get_institutional_holders` | Which tracked investment managers hold a company per 13F quarter, and who bought, added, trimmed or sold; or one manager's portfolio and changes.                                                    | SEC EDGAR Form 13F                                  |
+| `get_institutional_holders` | Which tracked investment managers hold a company per 13F quarter, and who bought, added to, trimmed or sold the position. Managers are also summed per parent company, share classes added up.       | SEC EDGAR Form 13F                                  |
 | `get_ordinex_metrics`       | Ordinex Gas Stress (EU countries), Energy Imbalance (28 European areas) and Insider Conviction (US companies): 0-100 scores with visible components and an open method.                              | GIE AGSI+/ALSI, ENTSO-E, SEC EDGAR (computed by us) |
 | `get_company_events`        | Company events from 8-K items (leadership changes, deals, restatements, auditor changes, ...) and 10-K/10-Q.                                                                                         | SEC EDGAR filings index                             |
 | `get_filing_section`        | Text of a 10-K/10-Q section (risk factors, MD&A, business, market risk, legal proceedings) or the latest earnings release, paged; optionally what changed vs the previous filing.                    | SEC EDGAR filings                                   |
@@ -142,10 +143,14 @@ link, no password) and replace `YOUR_KEY`.
 | `get_yield_curve`           | U.S. Treasury yield curve (nominal or real): yields 1 month to 30 years, changes over 1 week/month/year, 10y-2y, 10y-3m and 30y-5y spreads with inversion history.                                   | U.S. Department of the Treasury (public domain)     |
 | `get_macro_indicators`      | US and euro-area inflation (CPI, PCE, HICP, core), unemployment with the Sahm rule, payrolls, wages, GDP, industrial production and ECB policy rates.                                                | BLS, BEA, Eurostat, ECB                             |
 | `get_macro_exposure`        | How closely one company's quarterly revenue, profit, cash flow or margins moved with the 10-year yield, inflation, unemployment or GDP growth.                                                       | SEC EDGAR + Treasury, BLS, BEA                      |
+| `get_us_oil_inventories`    | US crude, Strategic Petroleum Reserve, Cushing, gasoline and distillate stocks and refinery utilisation: weekly change and the same week of the 5 previous years.                                    | U.S. EIA (public domain)                            |
+| `get_cftc_positions`        | Weekly futures positioning in WTI, Henry Hub, RBOB gasoline and ULSD: managed-money long, short and net with 3-year context, plus producers and swap dealers.                                        | CFTC Commitments of Traders (public domain)         |
+| `get_watchlist_changes`     | What changed in the last days for your saved watchlist (or a list you give): filings, insider trades, stakes, gas storage, imbalance and commodity prices.                                           | SEC EDGAR, GIE, ENTSO-E, EIA                        |
 
 Every answer carries `source`, `as_of` and a `citation` (ready-to-paste credit plus the licence of
 each source); gas storage, LNG and imbalance answers also link a shareable chart (`chart`).
-On the dashboard you can set e-mail alerts, e.g. "German gas storage below 40%".
+On the dashboard you can set e-mail alerts, e.g. "German gas storage below 40%", and save a watchlist
+of companies and energy areas.
 
 Not offered, because the data is not licensed for reuse: European day-ahead or retail
 electricity prices, stock prices, valuation ratios (P/E etc.), market cap.
@@ -189,6 +194,11 @@ Ready-made requests (in Claude: the **+** menu, then the connector):
 | European gas storage, LNG                     | Gas Infrastructure Europe (GIE) AGSI+ and ALSI | Reuse with attribution (in every response) |
 | Gas/oil prices, US gas storage                | U.S. Energy Information Administration         | Public domain                              |
 | US grid demand and generation mix             | U.S. EIA (EIA-930)                             | Public domain                              |
+| US oil inventories                            | U.S. EIA (Weekly Petroleum Status Report)      | Public domain                              |
+| Futures positioning                           | U.S. CFTC Commitments of Traders               | Public domain                              |
+| Yield curve                                   | U.S. Department of the Treasury                | Public domain                              |
+| US macro indicators                           | BLS, BEA                                       | Public domain                              |
+| European macro indicators                     | Eurostat, ECB                                  | Reuse with attribution                     |
 | Company financials, insider trades, ownership | SEC EDGAR (XBRL, Form 4, 13D/13G, 144, 13F)    | Public domain                              |
 
 Scores in `screen_companies` (Piotroski, ROIC, margins, ...) are computed from SEC filings only.
