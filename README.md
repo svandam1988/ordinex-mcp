@@ -50,8 +50,8 @@ claude mcp add --transport http ordinex https://mcp.ordinexdata.com/mcp \
   --header "Authorization: Bearer YOUR_KEY"
 ```
 
-For the clients below, get a free key at <https://mcp.ordinexdata.com/signup> (email sign-in
-link, no password) and replace `YOUR_KEY`.
+For the clients below, get a free key at <https://mcp.ordinexdata.com/signup> (you sign in
+with an emailed code, no password) and replace `YOUR_KEY`.
 
 **Cursor** (`~/.cursor/mcp.json`)
 
@@ -150,8 +150,8 @@ link, no password) and replace `YOUR_KEY`.
 
 Every answer carries `source`, `as_of` and a `citation` (ready-to-paste credit plus the licence of
 each source); gas storage, LNG and imbalance answers also link a shareable chart (`chart`).
-On the dashboard you can set e-mail alerts, e.g. "German gas storage below 40%", and save a watchlist
-of companies and energy areas.
+On the dashboard you can set email alerts, e.g. "German gas storage below 40%", and save a watchlist
+of companies and energy areas, with an optional weekly email on what changed.
 
 Not offered, because the data is not licensed for reuse: European day-ahead or retail
 electricity prices, stock prices, valuation ratios (P/E etc.), market cap.
