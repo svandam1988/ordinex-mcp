@@ -33,7 +33,7 @@ Which setup is yours?
 
 **Claude** (claude.ai, Claude Desktop, Claude mobile)
 
-1. Settings → Connectors, browse the connectors and search for **Ordinex**
+1. Open [Ordinex in Claude](https://claude.ai/directory/connectors/ordinex-energy-company-data), or go to Settings → Connectors and search for **Ordinex**
    (listed as _Ordinex Energy & Company Data_).
 2. Click **Connect**, enter your email, type the code you receive and allow access.
 
