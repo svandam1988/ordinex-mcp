@@ -1,7 +1,7 @@
 {
   "name": "ordinex",
   "displayName": "Ordinex Energy & Company Data",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Sourced data on European gas storage, electricity imbalance prices and US companies, with ready-made skills for a weekly gas briefing, an imbalance day review and a company check.",
   "author": {
     "name": "OrdinexData",

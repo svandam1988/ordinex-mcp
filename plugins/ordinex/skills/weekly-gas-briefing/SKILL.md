@@ -26,7 +26,8 @@ to connect Ordinex; do not fill in figures from memory.
    date, injections in winter, a weekly change that differs from the other countries.
 4. **LNG**: average send-out over the last 7 days, against the 7 days before and the previous 5 years.
 5. **Weather**, only for countries that return `weather`: how cold the last 30 days were against earlier winters. Give
-   the end date (`temperatures_through`), because temperatures arrive about 6 days late.
+   the end date (`temperatures_through`), because temperatures arrive about 6 days late. If the period since 1 October tells a
+   different story, add it.
 6. **Sources**: the `cite_as` text of the tools, once each. Follow each `citation.licenses[].requirement`; some sources
    ask for an exact sentence.
 
@@ -38,5 +39,7 @@ to connect Ordinex; do not fill in figures from memory.
 - Do not name a cause that the data does not show. `storage_against_weather` also holds LNG, pipelines, prices and
   industry; when `outside_earlier_winters` is false, call the difference normal.
 - "Lowest in 5 years" is allowed only for the same date, and only if `fill_pct` is below `five_year.min_pct`.
+- Name every area you have seen below its 5-year minimum, also those from the gas stress ranking (`fill_pct` below the
+  first value of `range_5y_pct`). If you name only some, say which areas you checked.
 - No price expectations and no trading advice.
 - Answer in the user's language.

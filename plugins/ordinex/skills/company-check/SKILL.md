@@ -16,7 +16,7 @@ Find the US ticker first. If a name fits more than one company, ask which one.
 2. `get_company_financials`: `revenue`, `operating_income`, `net_income`, `free_cash_flow`, `cash`, `long_term_debt`,
    for the last 8 quarters.
 3. `get_insider_activity`: type `all`, 90 days.
-4. `get_institutional_holders`: limit 5.
+4. `get_institutional_holders`: limit 15, so that a large change by a smaller holder is not missed.
 5. `get_ownership_filings`: recent stakes above 5%.
 6. `get_company_events`: with `days` 90 (the default is 30).
 
@@ -25,12 +25,14 @@ tools are not available, ask the user to connect Ordinex; do not fill in figures
 
 ## Write it
 
-1. **Two sentences first**: what the filings show overall, with the strongest and weakest point.
+1. **Two sentences first**: what the filings show overall, with the strongest and weakest point. Base
+   growth on the last 12 months (`ttm`), because single quarters can swing widely.
 2. **Results**: a small table with the last 4 quarters against the same quarters a year earlier.
 3. **Strong and weak points**: at most three each, every one with a figure and its period.
 4. **Insiders**: open-market purchases and sales, by how many people and for how much. Keep grants, tax withholding and
    option exercises apart; they are not a decision to buy or sell.
-5. **Large holders and events**: only what changed recently.
+5. **Large holders and events**: only what changed recently. Use `by_parent`, and name the largest increases as well as
+   the largest decreases.
 6. **Sources**: links to the filings that the tools return, and the `as_of` date.
 
 ## Rules
