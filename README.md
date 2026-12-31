@@ -183,7 +183,7 @@ Ready-made requests (in Claude: the **+** menu, then the connector):
 
 ## Limits, privacy and terms
 
-- Beta limits per key: **500 tool calls per day** (reset 00:00 UTC) and **30 per minute**.
+- Beta limits per account (all keys and connectors together): **500 tool calls per day** (reset 00:00 UTC) and **30 per minute**.
   Listing tools does not count. At the limit the tool returns a readable `limit_hit` message.
 - We log per call: key, tool, time, success, response time and a normalised summary of the
   arguments (e.g. a ticker or date range). We never see your prompts or conversations.
