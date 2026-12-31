@@ -106,6 +106,12 @@ with an emailed code, no password) and replace `YOUR_KEY`.
 **Any other client**: Streamable HTTP to `https://mcp.ordinexdata.com/mcp`, with OAuth sign-in
 (discovered from the 401 response, RFC 9728) or the header `Authorization: Bearer YOUR_KEY`.
 
+### Claude plugin
+
+[`plugins/ordinex`](plugins/ordinex) holds a plugin for Claude: this server plus three skills, for a weekly European gas
+briefing, a review of an imbalance-price day, and a check of a US company. The plugin folder is under the MIT licence;
+that licence does not cover the server or the data.
+
 ### Example questions
 
 - "How many negative imbalance-price quarter-hours did the Netherlands have last week?"
